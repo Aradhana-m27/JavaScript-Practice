@@ -1,12 +1,48 @@
+
+/* BASIC CSS */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+
+
+/* HEADING */
+
+h1 {
+    color: black;
+}
+
+
+/* BUTTONS */
+
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    cursor: pointer;
+    border: 1px solid grey;
+    border-radius: 5px;
+}
+
+
+/* SIDEBAR */
+
 .sidebar {
     position: fixed;
-    background-color:burlywood;
-    width:300px;
-    height:100vh;
-    top:0px;
-    right:0px;
-    display: none;
+    right: -300px;
+    top: 0;
+    width: 250px;
+    height: 100%;
+    padding: 20px;
+    background-color: lightblue;
+    transition: 0.3s;
 }
-.open .sidebar {
-    display: block;
+
+
+/* TOGGLE SIDEBAR */
+
+body.open .sidebar {
+    right: 0;
 }
+
