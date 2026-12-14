@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo List</title>
+    <style>
+        body {
+            background-color: #f0f4f8;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .box {
+            background-color: white;
+            width: 350px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        input {
+            padding: 10px;
+            width: 200px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .add-btn {
+            padding: 10px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        li {
+            background-color: #f9f9f9;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #eee;
+            font-size: 18px;
+        }
+
+        .del-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-left: 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>My Todo List</h2>
+        <input id="input" placeholder="Enter task">
+        <button class="add-btn" onclick="add()">Add</button>
+
+        <ul id="list-container">
+            <li>
+                Hello
+                <button class="del-btn" onclick="deleteItem(event)">Delete</button>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        var ul = document.getElementById("list-container");
+        var input = document.getElementById("input");
+
+        function add() {
+            var listitem = document.createElement("li");
+            listitem.innerHTML = input.value + " <button class='del-btn' onclick='deleteItem(event)'>Delete</button>";
+            ul.append(listitem);
+            input.value = "";
+        }
+
+        function deleteItem(event) {
+            event.target.parentElement.remove();
+        }
+    </script>
+
+</body>
+</html>
